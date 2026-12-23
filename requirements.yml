@@ -9,7 +9,7 @@ collections:
   # The proxmox_backup_server role and the guest baseline.
   - name: https://github.com/jpe-ansible/ansible-collection-platform.git
     type: git
-    version: v0.6.0
+    version: v0.7.0
 
   # Three roles of the guest baseline.
   - name: https://github.com/jpe-ansible/ansible-collection-observability.git
