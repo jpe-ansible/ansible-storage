@@ -18,3 +18,14 @@
           - groups.pbs_group == ['backup-a']
           - hostvars['backup-a'].proxmox_backup_server_datastore_path == '/mnt/datastore/backup'
           - hostvars['backup-a'].proxmox_backup_server_publish_openbao
+
+    # Only finished task logs: `active` and `archive` lie one level higher.
+    - name: Require the log inputs of the backup server
+      ansible.builtin.assert:
+        that:
+          - _inputs['pbs-task'] == '/var/log/proxmox-backup/tasks/??/UPID:*'
+          - _inputs['pbs-status'] == '/var/log/data-protection/pbs.status'
+      vars:
+        _inputs: >-
+          {{ hostvars['backup-a'].syslog_forwarder_imfile_inputs
+             | items2dict(key_name='tag', value_name='file') }}
