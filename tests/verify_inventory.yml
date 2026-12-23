@@ -1,0 +1,20 @@
+---
+# The loader gives each play its host and that host its values.
+#
+# Run (CI does): TOFU_INVENTORY_PATH="$PWD/tests/fixtures/inventory.json" \
+#   ansible-playbook tests/verify_inventory.yml
+
+- name: Load the sample inventory
+  ansible.builtin.import_playbook: ../inventory/load_tofu.yml
+
+- name: Verify the hosts and values of the backup server
+  hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Require only the tagged container and its datastore
+      ansible.builtin.assert:
+        that:
+          - groups.lxc_containers == ['backup-a']
+          - groups.pbs_group == ['backup-a']
+          - hostvars['backup-a'].proxmox_backup_server_datastore_path == '/mnt/datastore/backup'
+          - hostvars['backup-a'].proxmox_backup_server_publish_openbao

@@ -1,0 +1,9 @@
+{
+  "domain": "example.test",
+  "nodes": { "node-a": { "role": "node-a" } },
+  "constants": { "service_ports": {}, "syslog_ports": {} },
+  "containers": {
+    "backup-a": { "vmid": 101, "node": "node-a", "ip": "192.0.2.11", "tags": ["pbs", "backup"] },
+    "unrelated": { "vmid": 102, "node": "node-a", "ip": "192.0.2.12", "tags": ["backup"] }
+  }
+}
