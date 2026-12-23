@@ -7,3 +7,11 @@ proxmox_backup_server_datastore_path: /mnt/datastore/backup
 
 # The nodes read their backup identity from the secret store.
 proxmox_backup_server_publish_openbao: true
+
+# The backup server writes these records only to files; the log forwarder of the
+# baseline sends them on.
+syslog_forwarder_imfile_inputs:
+  - file: /var/log/data-protection/pbs.status
+    tag: pbs-status
+  - file: "/var/log/proxmox-backup/tasks/??/UPID:*"
+    tag: pbs-task

@@ -6,6 +6,7 @@ Deploys the object store and the backup server. This repository holds the playbo
 
 | App | Role | Tag |
 | --- | --- | --- |
+| Guest baseline | playbook `jacobpevans.platform.baseline` | `baseline` |
 | Proxmox Backup Server | `jacobpevans.platform.proxmox_backup_server` | `pbs` |
 
 ## Layout

@@ -2,6 +2,11 @@
 - name: Load infrastructure inventory
   ansible.builtin.import_playbook: ../inventory/load_tofu.yml
 
+- name: Configure the baseline of our guests
+  ansible.builtin.import_playbook: jacobpevans.platform.baseline
+  vars:
+    baseline_hosts: pbs_group
+
 # The role reads the distribution release and the architecture from the facts.
 - name: Deploy Proxmox Backup Server
   hosts: pbs_group
