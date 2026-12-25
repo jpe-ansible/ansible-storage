@@ -1,4 +1,7 @@
 ---
+# The bucket logins carry the store's public address in this domain.
+proxmox_domain: "{{ lookup('env', 'PROXMOX_DOMAIN') or undef('PROXMOX_DOMAIN required') }}"
+
 # Our buckets. A bucket is private unless `policy: download` opens it for anonymous reads
 # on the internal network. `offsite_owner` names the writer that keeps its own offsite copy,
 # so the role's scheduled copy leaves that bucket alone.
