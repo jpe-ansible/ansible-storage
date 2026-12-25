@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.0](https://github.com/jpe-ansible/ansible-storage/compare/v0.2.0...v0.3.0) (2026-12-25)
+
+
+### Features
+
+* **object_storage:** deploy the object store from this repository ([#6](https://github.com/jpe-ansible/ansible-storage/issues/6)) ([d4502db](https://github.com/jpe-ansible/ansible-storage/commit/d4502db640cb4bb0a11ab5a2d6f43ddfb07676ab))
+
 ## [0.2.0](https://github.com/jpe-ansible/ansible-storage/compare/v0.1.0...v0.2.0) (2026-12-23)
 
 
