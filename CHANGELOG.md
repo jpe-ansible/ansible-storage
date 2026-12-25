@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.1](https://github.com/jpe-ansible/ansible-storage/compare/v0.3.0...v0.3.1) (2026-12-25)
+
+
+### Bug Fixes
+
+* **object_storage:** keep old backup versions for 30 days everywhere ([#9](https://github.com/jpe-ansible/ansible-storage/issues/9)) ([3e3d9be](https://github.com/jpe-ansible/ansible-storage/commit/3e3d9be65cc8f1dd0ee18a9964ca583c74ea8135))
+
 ## [0.3.0](https://github.com/jpe-ansible/ansible-storage/compare/v0.2.0...v0.3.0) (2026-12-25)
 
 
