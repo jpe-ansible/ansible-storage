@@ -1,0 +1,87 @@
+---
+# Our buckets. A bucket is private unless `policy: download` opens it for anonymous reads
+# on the internal network. `offsite_owner` names the writer that keeps its own offsite copy,
+# so the role's scheduled copy leaves that bucket alone.
+object_storage_default_buckets:
+  # Splunk apps and the Cribl build. Uploaders can put and list objects, not delete them.
+  - name: splunk-addons
+    policy: download
+    iam_policy_actions: {rw: ['s3:PutObject', 's3:ListBucket', 's3:GetBucketLocation']}
+    versioning: true
+    lifecycle_enabled: false
+  # Original log events before any aggregation. Nothing expires; writers can't delete.
+  - name: raw-event-archive
+    versioning: true
+    iam_roles: [ro, rw]
+    iam_policy_actions: {rw: ['s3:PutObject', 's3:ListBucket', 's3:GetBucketLocation']}
+    prefix_lifecycle_rules: []
+  # Public builds for guests without access to the internet, placed there by hand.
+  - name: artifacts
+    iam_legacy_path: true
+    policy: download
+    versioning: true
+  - name: idrac
+    iam_legacy_path: true
+    policy: download
+    versioning: true
+  # pgBackRest and restic free space by deleting. On a versioned bucket the space comes back
+  # only when the old version expires, so these buckets keep old versions for a short time.
+  - name: dryvist-homelab-backups
+    iam_legacy_path: true
+    versioning: true
+    offsite_owner: pgbackrest
+    noncurrent_expiration_days: 30
+    expire_delete_markers: true
+    prefix_lifecycle_rules:
+      - prefix: postgres/
+        noncurrent_expiration_days: 1
+        expire_delete_markers: true
+  # Unversioned: pgBackRest manages the retention of its repository itself.
+  - name: dryvist-homelab-pgbackrest
+    iam_legacy_path: true
+    offsite_owner: pgbackrest
+  - name: dryvist-homebox-backups
+    iam_legacy_path: true
+    versioning: true
+    offsite_owner: restic
+    noncurrent_expiration_days: 30
+  # Session logs with prompt and answer text. The writer only adds, so the long default applies.
+  - name: ai-harness-history
+    iam_legacy_path: true
+    versioning: true
+  # The full content of every memory bank, one date prefix per night.
+  - name: hindsight-bank-exports
+    iam_legacy_path: true
+    versioning: true
+    noncurrent_expiration_days: 30
+  # Training data with private text.
+  - name: system1
+    iam_legacy_path: true
+    versioning: true
+  # Some marks belong to other companies, so the bucket is private.
+  - name: logos
+    iam_legacy_path: true
+    versioning: true
+  # The state bucket: only its reader login is declared, its own settings stay as found.
+  - name: terrakube
+    iam_legacy_path: true
+    iam_roles: [ro]
+  # Every trace is kept. Langfuse brings its own login.
+  - name: langfuse
+    iam_roles: []
+    lifecycle_enabled: false
+
+# The version of Cribl stands in the shared catalog of homelab-contracts.
+cribl_version: >-
+  {{ (lookup('ansible.builtin.file', lookup('ansible.builtin.first_found',
+        files=['ansible_collections/dryvist/homelab/roles/cribl_edge/files/cribl.json'],
+        paths=lookup('ansible.builtin.config', 'COLLECTIONS_PATHS'))) | from_json).version }}
+
+# Guests without access to the internet install this build from the store.
+object_storage_infra_mirrors:
+  - name: cribl
+    description: Cribl Edge and Stream
+    bucket: splunk-addons
+    key: "infra/cribl-{{ cribl_version }}-linux-x64.tgz"
+    url: "https://cdn.cribl.io/dl/{{ cribl_version.split('-')[0] }}/cribl-{{ cribl_version }}-linux-x64.tgz"
+    sidecar: sha256

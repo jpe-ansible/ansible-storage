@@ -8,6 +8,7 @@ Deploys the object store and the backup server. This repository holds the playbo
 | --- | --- | --- |
 | Guest baseline | playbook `jacobpevans.platform.baseline` | `baseline` |
 | Proxmox Backup Server | `jacobpevans.platform.proxmox_backup_server` | `pbs` |
+| RustFS, the S3 object store: program, buckets, logins, lifecycle rules | `jacobpevans.platform.object_storage` | `object_storage` |
 
 ## Layout
 
@@ -25,10 +26,14 @@ nix develop --command ansible-galaxy collection install -r requirements.yml -p .
 
 ## Usage
 
-Semaphore runs this repository with the template `storage-proxmox-backup-server`. For a dry run, start the template with `--check --diff`.
+Semaphore runs this repository with the templates `storage-proxmox-backup-server` and `storage-object-storage`. For a dry
+run, start a template with `--check --diff`.
 
-A run reads these environment variables: `BAO_ADDR`, `BAO_CACERT`, `BAO_TOKEN`, `PROXMOX_SSH_KEY_PATH`,
-`TOFU_INVENTORY_PATH` and `TOFU_INVENTORY_S3_URI`.
+The published inventory lies in the object store. While the store does not answer, a run uses the copy its runner cached
+in the last 72 hours, so the store can still be repaired from here.
+
+A run reads these environment variables: `BAO_ADDR`, `BAO_CACERT`, `BAO_TOKEN`, `OBJECT_STORAGE_ROOT_USER`,
+`OBJECT_STORAGE_ROOT_PASSWORD`, `PROXMOX_SSH_KEY_PATH`, `TOFU_INVENTORY_PATH` and `TOFU_INVENTORY_S3_URI`.
 
 ## Change it
 
