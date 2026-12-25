@@ -5,7 +5,7 @@
 - name: Configure the baseline of our guests
   ansible.builtin.import_playbook: jacobpevans.platform.baseline
   vars:
-    baseline_hosts: pbs_group
+    baseline_hosts: pbs_group:object_storage_group
 
 # The role reads the distribution release and the architecture from the facts.
 - name: Deploy Proxmox Backup Server
@@ -18,3 +18,19 @@
 
   roles:
     - role: jacobpevans.platform.proxmox_backup_server
+
+# The loader reads the published inventory from this store. While the store does not answer,
+# the loader uses the copy that the runner cached, so this play can repair the store.
+- name: Deploy the object store
+  hosts: object_storage_group
+  become: true
+  gather_facts: false
+  tags:
+    - object_storage
+    - storage
+  # The role skips the bucket logins when it does not see the published inventory.
+  vars:
+    tofu_data: "{{ hostvars['localhost']['tofu_data'] }}"
+
+  roles:
+    - role: jacobpevans.platform.object_storage

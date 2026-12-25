@@ -6,7 +6,7 @@ collections:
     type: git
     version: v5
 
-  # The proxmox_backup_server role and the guest baseline.
+  # The proxmox_backup_server and object_storage roles and the guest baseline.
   - name: https://github.com/jpe-ansible/ansible-collection-platform.git
     type: git
     version: v0

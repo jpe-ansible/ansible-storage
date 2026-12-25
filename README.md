@@ -8,6 +8,7 @@ Deploys the object store and the backup server. This repository holds the playbo
 | --- | --- | --- |
 | Guest baseline | playbook `jacobpevans.platform.baseline` | `baseline` |
 | Proxmox Backup Server | `jacobpevans.platform.proxmox_backup_server` | `pbs` |
+| RustFS, the S3 object store: program, buckets, logins, lifecycle rules | `jacobpevans.platform.object_storage` | `object_storage` |
 
 ## Layout
 
@@ -25,10 +26,15 @@ nix develop --command ansible-galaxy collection install -r requirements.yml -p .
 
 ## Usage
 
-Semaphore runs this repository with the template `storage-proxmox-backup-server`. For a dry run, start the template with `--check --diff`.
+Semaphore runs this repository with the templates `storage-proxmox-backup-server` and `storage-object-storage`. For a dry
+run, start a template with `--check --diff`.
 
-A run reads these environment variables: `BAO_ADDR`, `BAO_CACERT`, `BAO_TOKEN`, `PROXMOX_SSH_KEY_PATH`,
-`TOFU_INVENTORY_PATH` and `TOFU_INVENTORY_S3_URI`.
+The published inventory lies in the object store. While the store does not answer, a run uses the copy its runner cached
+in the last 72 hours, so the store can still be repaired from here.
+
+A run reads these environment variables: `BAO_ADDR`, `BAO_CACERT`, `BAO_TOKEN`, `OBJECT_STORAGE_ROOT_USER`,
+`OBJECT_STORAGE_ROOT_PASSWORD`, `PROXMOX_DOMAIN`, `PROXMOX_SSH_KEY_PATH`, `SECRET_STORE_ARRANGEMENT_ROLE_ID`,
+`SECRET_STORE_ARRANGEMENT_SECRET_ID`, `TOFU_INVENTORY_PATH` and `TOFU_INVENTORY_S3_URI`.
 
 ## Change it
 
@@ -37,6 +43,7 @@ Open a pull request against `main`. A change to a role belongs in its collection
 ## Validate
 
 ```sh
-nix develop --command env TOFU_INVENTORY_PATH="$PWD/tests/fixtures/inventory.json" ansible-playbook tests/verify_inventory.yml
+nix develop --command env PROXMOX_DOMAIN=example.test \
+  TOFU_INVENTORY_PATH="$PWD/tests/fixtures/inventory.json" ansible-playbook tests/verify_inventory.yml
 nix develop --command pre-commit run --all-files
 ```

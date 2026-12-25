@@ -1,8 +1,8 @@
 ---
 # The loader gives each play its host and that host its values.
 #
-# Run (CI does): TOFU_INVENTORY_PATH="$PWD/tests/fixtures/inventory.json" \
-#   ansible-playbook tests/verify_inventory.yml
+# Run (CI does): PROXMOX_DOMAIN=example.test \
+#   TOFU_INVENTORY_PATH="$PWD/tests/fixtures/inventory.json" ansible-playbook tests/verify_inventory.yml
 
 - name: Load the sample inventory
   ansible.builtin.import_playbook: ../inventory/load_tofu.yml
@@ -14,7 +14,8 @@
     - name: Require only the tagged container and its datastore
       ansible.builtin.assert:
         that:
-          - groups.lxc_containers == ['backup-a']
+          - groups.lxc_containers | sort == ['backup-a', 'store-a']
+          - groups.object_storage_group == ['store-a']
           - groups.pbs_group == ['backup-a']
           - hostvars['backup-a'].proxmox_backup_server_datastore_path == '/mnt/datastore/backup'
           - hostvars['backup-a'].proxmox_backup_server_publish_openbao
@@ -29,3 +30,16 @@
         _inputs: >-
           {{ hostvars['backup-a'].syslog_forwarder_imfile_inputs
              | items2dict(key_name='tag', value_name='file') }}
+
+- name: Verify the values of the object store
+  hosts: object_storage_group
+  gather_facts: false
+  tasks:
+    - name: Require the domain, the build of the shared Cribl version and one entry for each bucket
+      ansible.builtin.assert:
+        that:
+          - proxmox_domain == 'example.test'
+          - cribl_version is match('\\d+\\.\\d+\\.\\d+-')
+          - object_storage_infra_mirrors[0].key == 'infra/cribl-' ~ cribl_version ~ '-linux-x64.tgz'
+          - object_storage_default_buckets | map(attribute='name') | unique | length
+            == object_storage_default_buckets | length
