@@ -35,10 +35,6 @@ object_storage_default_buckets:
     offsite_owner: pgbackrest
     noncurrent_expiration_days: 30
     expire_delete_markers: true
-    prefix_lifecycle_rules:
-      - prefix: postgres/
-        noncurrent_expiration_days: 1
-        expire_delete_markers: true
   # Unversioned: pgBackRest manages the retention of its repository itself.
   - name: dryvist-homelab-pgbackrest
     iam_legacy_path: true
