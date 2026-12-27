@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.1](https://github.com/jpe-ansible/ansible-storage/compare/v0.4.0...v0.4.1) (2026-12-27)
+
+
+### Bug Fixes
+
+* **object_storage:** let the inventory keys read an object by its version ([#15](https://github.com/jpe-ansible/ansible-storage/issues/15)) ([3273a7b](https://github.com/jpe-ansible/ansible-storage/commit/3273a7b94961785ce656d6e823c0fbc9a180be51))
+
 ## [0.4.0](https://github.com/jpe-ansible/ansible-storage/compare/v0.3.1...v0.4.0) (2026-12-27)
 
 
