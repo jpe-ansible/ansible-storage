@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.0](https://github.com/jpe-ansible/ansible-storage/compare/v0.4.1...v0.5.0) (2026-12-27)
+
+
+### Features
+
+* **object_storage:** give Langfuse its own bucket key and the mirror plays the tag rights ([#17](https://github.com/jpe-ansible/ansible-storage/issues/17)) ([1a78848](https://github.com/jpe-ansible/ansible-storage/commit/1a788487c27ebb9f796b15888f24fcb1bb49047a))
+
 ## [0.4.1](https://github.com/jpe-ansible/ansible-storage/compare/v0.4.0...v0.4.1) (2026-12-27)
 
 
