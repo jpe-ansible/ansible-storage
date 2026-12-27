@@ -9,7 +9,16 @@ object_storage_default_buckets:
   # Splunk apps and the Cribl build. Uploaders can put and list objects, not delete them.
   - name: splunk-addons
     policy: download
-    iam_policy_actions: {rw: ['s3:PutObject', 's3:ListBucket', 's3:GetBucketLocation']}
+    # The mirror plays also read and set the version tag of a package and check that the bucket keeps versions.
+    iam_policy_actions:
+      rw:
+        - s3:GetObject
+        - s3:GetObjectTagging
+        - s3:PutObject
+        - s3:PutObjectTagging
+        - s3:ListBucket
+        - s3:GetBucketLocation
+        - s3:GetBucketVersioning
     versioning: true
     lifecycle_enabled: false
   # Original log events before any aggregation. Nothing expires; writers can't delete.
@@ -79,9 +88,10 @@ object_storage_default_buckets:
         - s3:DeleteObject
         - s3:ListBucket
         - s3:GetBucketLocation
-  # Every trace is kept. Langfuse brings its own login.
+  # Every trace is kept, so the login of Langfuse can't delete.
   - name: langfuse
-    iam_roles: []
+    iam_roles: [rw]
+    iam_policy_actions: {rw: ['s3:GetObject', 's3:PutObject', 's3:ListBucket', 's3:GetBucketLocation']}
     lifecycle_enabled: false
 
 # The version of Cribl stands in the shared catalog of homelab-contracts.
