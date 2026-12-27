@@ -66,13 +66,14 @@ object_storage_default_buckets:
     iam_legacy_path: true
     iam_roles: [ro]
   # The inventory documents: only the logins are declared, its own settings stay as found.
-  # The OpenTofu AWS provider also reads the tags of every object it manages.
+  # The OpenTofu AWS provider reads an object by its version number, and also its tags.
   - name: iac-inventory
     iam_roles: [ro, rw]
     iam_policy_actions:
-      ro: ['s3:GetObject', 's3:GetObjectTagging', 's3:ListBucket', 's3:GetBucketLocation']
+      ro: ['s3:GetObject', 's3:GetObjectVersion', 's3:GetObjectTagging', 's3:ListBucket', 's3:GetBucketLocation']
       rw:
         - s3:GetObject
+        - s3:GetObjectVersion
         - s3:GetObjectTagging
         - s3:PutObject
         - s3:DeleteObject
