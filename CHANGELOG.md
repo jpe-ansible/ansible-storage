@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.0](https://github.com/jpe-ansible/ansible-storage/compare/v0.3.1...v0.4.0) (2026-12-27)
+
+
+### Features
+
+* **object_storage:** issue keys for the inventory bucket ([#13](https://github.com/jpe-ansible/ansible-storage/issues/13)) ([104ebbb](https://github.com/jpe-ansible/ansible-storage/commit/104ebbb6d867af462cc0c460646fe967a4a2f361))
+
 ## [0.3.1](https://github.com/jpe-ansible/ansible-storage/compare/v0.3.0...v0.3.1) (2026-12-25)
 
 
