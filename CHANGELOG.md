@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.1](https://github.com/jpe-ansible/ansible-storage/compare/v0.5.0...v0.5.1) (2026-12-29)
+
+
+### Bug Fixes
+
+* **object_storage:** release the collection pins and name the inventory source ([#21](https://github.com/jpe-ansible/ansible-storage/issues/21)) ([643671f](https://github.com/jpe-ansible/ansible-storage/commit/643671fb411b02ee1ce57427ccdf9d236a8c8214))
+
 ## [0.5.0](https://github.com/jpe-ansible/ansible-storage/compare/v0.4.1...v0.5.0) (2026-12-27)
 
 
