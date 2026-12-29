@@ -19,8 +19,8 @@
   roles:
     - role: jacobpevans.platform.proxmox_backup_server
 
-# The loader reads the published inventory from this store. While the store does not answer,
-# the loader uses the copy that the runner cached, so this play can repair the store.
+# The loader reads the published inventory from OpenBao, so this play can repair the store
+# while it does not answer.
 - name: Deploy the object store
   hosts: object_storage_group
   become: true
