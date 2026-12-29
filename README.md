@@ -29,8 +29,8 @@ nix develop --command ansible-galaxy collection install -r requirements.yml -p .
 Semaphore runs this repository with the templates `storage-proxmox-backup-server` and `storage-object-storage`. For a dry
 run, start a template with `--check --diff`.
 
-The published inventory lies in the object store. While the store does not answer, a run uses the copy its runner cached
-in the last 72 hours, so the store can still be repaired from here.
+A run reads the published inventory from OpenBao, so the store can be repaired from here while it does not answer. Only the
+guests that other repositories publish in the store are missing from such a run.
 
 A run reads these environment variables: `BAO_ADDR`, `BAO_CACERT`, `BAO_TOKEN`, `OBJECT_STORAGE_ROOT_USER`,
 `OBJECT_STORAGE_ROOT_PASSWORD`, `PROXMOX_DOMAIN`, `PROXMOX_SSH_KEY_PATH`, `SECRET_STORE_ARRANGEMENT_ROLE_ID`,
