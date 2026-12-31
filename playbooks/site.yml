@@ -8,16 +8,18 @@
     baseline_hosts: pbs_group:object_storage_group
 
 # The role reads the distribution release and the architecture from the facts.
+# The tags stand on the role: a tag on the play would skip the fact gathering
+# in a run that names only a tag inside the role.
 - name: Deploy Proxmox Backup Server
   hosts: pbs_group
   become: true
   gather_facts: true
-  tags:
-    - pbs
-    - backup
 
   roles:
     - role: jacobpevans.platform.proxmox_backup_server
+      tags:
+        - pbs
+        - backup
 
 # The loader reads the published inventory from OpenBao, so this play can repair the store
 # while it does not answer.

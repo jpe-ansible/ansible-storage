@@ -31,6 +31,18 @@
           {{ hostvars['backup-a'].syslog_forwarder_imfile_inputs
              | items2dict(key_name='tag', value_name='file') }}
 
+    - name: Require the backup server play to gather facts in every tagged run
+      ansible.builtin.assert:
+        that:
+          - pbs_plays | length == 1
+          - pbs_plays | selectattr('tags', 'defined') | list == []
+          - pbs_plays | rejectattr('gather_facts', 'defined') | list == []
+          - pbs_plays | rejectattr('gather_facts', 'equalto', true) | list == []
+      vars:
+        pbs_plays: >-
+          {{ lookup('ansible.builtin.file', '../playbooks/site.yml') | from_yaml
+             | selectattr('name', 'match', '^Deploy Proxmox Backup Server$') | list }}
+
 - name: Verify the values of the object store
   hosts: object_storage_group
   gather_facts: false
