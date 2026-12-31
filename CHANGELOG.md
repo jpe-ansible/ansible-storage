@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.3](https://github.com/jpe-ansible/ansible-storage/compare/v0.5.2...v0.5.3) (2026-12-31)
+
+
+### Bug Fixes
+
+* **ansible:** read host facts in every run ([#25](https://github.com/jpe-ansible/ansible-storage/issues/25)) ([7993632](https://github.com/jpe-ansible/ansible-storage/commit/79936321ef3bb746adca03198bd99692f79ff623))
+
 ## [0.5.2](https://github.com/jpe-ansible/ansible-storage/compare/v0.5.1...v0.5.2) (2026-12-30)
 
 
