@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.6.0](https://github.com/jpe-ansible/ansible-storage/compare/v0.5.3...v0.6.0) (2027-01-01)
+
+
+### Features
+
+* **object_storage:** push the store's metrics to the telemetry hub ([#27](https://github.com/jpe-ansible/ansible-storage/issues/27)) ([6d7a2f6](https://github.com/jpe-ansible/ansible-storage/commit/6d7a2f6485684c2766d9df8da55c8f72b5ec7b7c))
+
 ## [0.5.3](https://github.com/jpe-ansible/ansible-storage/compare/v0.5.2...v0.5.3) (2026-12-31)
 
 
