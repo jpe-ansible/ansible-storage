@@ -39,6 +39,7 @@
       ansible.builtin.assert:
         that:
           - proxmox_domain == 'example.test'
+          - object_storage_otlp_metric_endpoint == 'https://otel.example.test/v1/metrics'
           - cribl_version is match('\\d+\\.\\d+\\.\\d+-')
           - object_storage_infra_mirrors[0].key == 'infra/cribl-' ~ cribl_version ~ '-linux-x64.tgz'
           - object_storage_default_buckets | map(attribute='name') | unique | length
