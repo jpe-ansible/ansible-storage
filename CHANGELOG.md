@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.0](https://github.com/jpe-ansible/ansible-storage/compare/v0.6.0...v0.7.0) (2027-01-02)
+
+
+### Features
+
+* **pbs:** create the read-only identity of the metrics exporter ([#29](https://github.com/jpe-ansible/ansible-storage/issues/29)) ([7d6abcf](https://github.com/jpe-ansible/ansible-storage/commit/7d6abcf2f7fe3a24e1d5adbfb67ede7da68e1dad))
+
 ## [0.6.0](https://github.com/jpe-ansible/ansible-storage/compare/v0.5.3...v0.6.0) (2027-01-01)
 
 
